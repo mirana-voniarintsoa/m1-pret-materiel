@@ -19,8 +19,8 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="liste.html">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="liste.php">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
                 </ul>
             </div>
         </nav>
@@ -29,7 +29,7 @@
   <main class="container my-4">
     <h2>Détails de l'équipement</h2>
     
-    <a class="btn btn-sm btn-outline-secondary mb-3" href="liste.html">Retour à la liste</a>
+    <a class="btn btn-sm btn-outline-secondary mb-3" href="liste.php">Retour à la liste</a>
     <div class="card">
         <div class="card-body">
             <div class="d-flex justify-content-between">
@@ -37,7 +37,7 @@
             <span class="badge text-bg-success">Disponible</span>
             </div>
             <p>Salle B12 · acheté en 2023</p>
-            <a class="btn btn-sm btn-outline-primary" href="formulaire.html">Emprunter</a>
+            <a class="btn btn-sm btn-outline-primary" href="formulaire.php">Emprunter</a>
         </div>
     </div>
 

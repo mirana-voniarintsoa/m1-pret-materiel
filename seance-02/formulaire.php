@@ -19,8 +19,8 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="liste.html">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="liste.php">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a></li>
                 </ul>
             </div>
         </nav>

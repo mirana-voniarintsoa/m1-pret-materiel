@@ -19,8 +19,8 @@
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.html">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.php">Équipements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
                 </ul>
             </div>
         </nav>
@@ -38,22 +38,22 @@
         <tr>
           <td>VP-001</td><td>Vidéoprojecteur</td>
           <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.html?ref=VP-001">Voir</a></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-001">Voir</a></td>
         </tr>
         <tr>
           <td>VP-002</td><td>Ordinateur portable</td>
           <td><span class="badge text-bg-warning">Prêté</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.html?ref=VP-002">Voir</a></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-002">Voir</a></td>
         </tr>
         <tr>
           <td>VP-003</td><td>Tablette</td>
           <td><span class="badge text-bg-danger">En panne</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.html?ref=VP-003">Voir</a></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-003">Voir</a></td>
         </tr>
         <tr>
           <td>VP-004</td><td>Caméra</td>
           <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.html?ref=VP-004">Voir</a></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-004">Voir</a></td>
       </tbody>
     </table>
   </main>
