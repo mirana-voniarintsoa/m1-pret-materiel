@@ -1,67 +1,55 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
-    <header>
-        <h1>Prêt de matériel</h1>
-        <nav class="navbar navbar-expand-lg">
-            <a class="navbar-brand" href="index.html">Prêt Matériel</a>
+<?php
+require __DIR__ . '/inc/db.php';
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Ouvrir le menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+$pdo = connecter();
+$q = $_GET['q'] ?? '';
+if ($q != '') {
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation = ? ORDER BY reference');
+    $stmt->execute([$q]);
+    $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} else {
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll(PDO::FETCH_ASSOC);
+}
+$couleurs = [
+    'Disponible' => 'green',
+    'Prêté'      => 'yellow',
+    'En panne'   => 'red',
+];
 
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="liste.php">Équipements</a></li>
-                    <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+$titre = 'Équipements';
+$page_active = 'liste';
+require __DIR__ . '/inc/header.php';
+?>
 
   <main class="container my-4">
     <h2>Équipements</h2>
-    <table class="table table-striped table-hover" border="1">
-      <thead>
-        <tr>
-          <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>VP-001</td><td>Vidéoprojecteur</td>
-          <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-001">Voir</a></td>
-        </tr>
-        <tr>
-          <td>VP-002</td><td>Ordinateur portable</td>
-          <td><span class="badge text-bg-warning">Prêté</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-002">Voir</a></td>
-        </tr>
-        <tr>
-          <td>VP-003</td><td>Tablette</td>
-          <td><span class="badge text-bg-danger">En panne</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-003">Voir</a></td>
-        </tr>
-        <tr>
-          <td>VP-004</td><td>Caméra</td>
-          <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-004">Voir</a></td>
-      </tbody>
-    </table>
+
+    <form action="liste.php" method="get" class="d-flex mb-3">
+      <input type="text" name="q" class="form-control me-2" placeholder="Désignation" value="<?= htmlspecialchars($q) ?>">
+      <button type="submit" class="btn btn-outline-primary">Rechercher</button>
+    </form>
+
+    <?php if (count($equipements) == 0): ?>
+      <p>Aucun équipement.</p>
+    <?php else: ?>
+      <table class="table table-striped table-hover" border="1">
+        <thead>
+          <tr>
+            <th>Référence</th><th>Désignation</th><th>État</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php foreach ($equipements as $eq): ?>
+            <tr>
+              <td><?= htmlspecialchars($eq['reference']) ?></td>
+              <td><?= htmlspecialchars($eq['designation']) ?></td>
+              <td><span class="badge" style="background-color: <?= $couleurs[$eq['etat']] ?>"><?= htmlspecialchars($eq['etat']) ?></span></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    <?php endif; ?>
   </main>
 
-  <footer class="text-body-secondary text-center border-top mt-auto pt-3">
-    <p>© 2026 ITUniversity</p>
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>

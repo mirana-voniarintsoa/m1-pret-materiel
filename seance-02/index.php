@@ -1,12 +1,29 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercice PHP</title>
-</head>
-<body>
-    <h1>Exercice PHP</h1>
-    <p>Bienvenue dans l'exercice PHP !</p>
-</body>
-</html>
+<?php
+require_once __DIR__ . '/inc/equipement/fonction.php';
+
+$stats = getNombreParEtat();
+
+$titre = 'Accueil';
+$page_active = '';
+require __DIR__ . '/inc/header.php';
+?>
+
+  <main class="container my-4">
+    <h2>Tableau de bord</h2>
+    <table class="table">
+      <thead>
+        <tr><th>État</th><th>Nombre</th></tr>
+      </thead>
+      <tbody>
+        <?php foreach ($stats as $s): ?>
+          <tr>
+            <td><?= htmlspecialchars($s['etat']) ?></td>
+            <td><?= (int) $s['nb'] ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+    <p><a href="liste.php">Voir les équipements</a></p>
+  </main>
+
+<?php require __DIR__ . '/inc/footer.php'; ?>
