@@ -8,7 +8,7 @@
 | **Durée réelle** | 3 Heures 20 minutes |
 | **Dépôt public** | https://github.com/mirana-voniarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | c5d0587 |
 
 ---
 
@@ -186,5 +186,5 @@ Une ligne par étape, remplie pendant le travail.
 - [X] Numéro ETU renseigné en tête de journal
 - [X] Journal placé dans `journal/seance-01/` du dépôt public
 - [X] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
