@@ -9,7 +9,7 @@
 | **Dépôt public** | https://github.com/mirana-voniarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Système et version de PHP** | Windows avec WSL avec PHP 8.5.4 |
 
 ---
 
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | X |
+| Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | X |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | X |
+| Échappement et failles XSS | ☐ | ☐ | X | ☐ |
 
 ---
 
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 16:15 | 1 | Initilisation de la base de données | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : La différence de comportement entre le lancement de `init.php` la première et la deuxième fois est que la première il crée la base et la deuxième il supprime tout avant de recréer , et `PDO::ERRMODE_EXCEPTION` est activer les exceptions au cas où il y a des erreurs dans les requêtes, `.sqlite` n'est pas versionné car à chaque fois qu'on lance `init.php` il le recrée à nouveau
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
@@ -100,15 +100,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-### Échange n° 1
+### Échange n° 1 : questions de la partie 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 5 minutes. J'avais écrit une première réponse : « aucune différence » entre les deux lancements, et `ERRMODE_EXCEPTION` « pour vérifier les exceptions ».
+- **Prompt envoyé** : « Pouvez-vous vérifier ma réponse par rapport à la question : "..." ,et voici ma réponse aux trois questions : "...", puis le contenu de `schema.sql` et `init.php`.
+- **Réponse retenue** (résumé) : `ERRMODE_EXCEPTION` déclenche une exception quand une requête échoue, il ne la vérifie pas.
+- **Réponse rejetée ou modifiée**, avec la raison : aucun
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture de `schema.sql` et `init.php`. [Test : `php init.php` lancé deux fois, résultat]
+- **Apprentissage** (une phrase, avec vos mots) : le `ERRMODE_EXCEPTION` ne vérifie pas l'exception mais la déclenche lorsque la requête échoue.
 
 ### Échange n° 2
 
