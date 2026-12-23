@@ -8,7 +8,7 @@
 | **Durée réelle** | 4 Heures 30 minutes |
 | **Dépôt public** | https://github.com/mirana-voniarintsoa/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | ca9ac23 |
 | **Système et version de PHP** | Windows avec WSL avec PHP 8.5.4 |
 
 ---
